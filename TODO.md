@@ -1,24 +1,27 @@
-# BGMI Tournament - Wallet & Profile Features
+# Deployment TODO
 
-## Phase 1: Backend Updates
-- [ ] 1. Update Contestant model with profile fields and wallet
-- [ ] 2. Create Transaction model for deposits/withdrawals
-- [ ] 3. Add wallet routes (deposit, withdraw, balance)
-- [ ] 4. Update tournament join to check wallet balance
-- [ ] 5. Improve error handling in all routes
+## Local Test
+- [ ] `npm install`
+- [ ] `npm run build`
+- [ ] `npm start` (test API)
 
-## Phase 2: Frontend Updates
-- [ ] 6. Create User Profile page
-- [ ] 7. Create Wallet page with deposit/withdraw
-- [ ] 8. Add navigation links
-- [ ] 9. Update App.jsx with new routes
+## GitHub Repo
+- [ ] `git init`
+- [ ] Create repo `bgmi-tournament-backend` & `bgmi-tournament-frontend`
+- [ ] Push backend
+- [ ] Push frontend separately
 
-## Phase 3: Admin Panel Updates
-- [ ] 10. Add deposit requests tab in Admin Dashboard
-- [ ] 11. Add approve/reject deposit functionality
+## Backend Render
+- [ ] New Web Service from GitHub
+- [ ] Env: MONGO_URI = mongodb+srv://yatansagar200_db_user:9PuZINdpsC0CfTvP@staymatecluster.hmqggia.mongodb.net/bgmi_tournament
+- [ ] Build: npm install && npm run build
+- [ ] Start: node server/index.js
 
-## Key Features:
-- UPI Deposit: 7668261126@ybl
-- Payment screenshot upload
-- Admin approval required for deposits
-- Auto-deduct balance on tournament join
+## Frontend Vercel
+- [ ] New Project from GitHub frontend repo
+- [ ] VITE_APP_API_URL = [RENDER_BACKEND_URL]/api
+
+## Post-Deploy
+- [ ] Update CORS in backend with Vercel URL
+- [ ] Test wallet upload/tournament join
+

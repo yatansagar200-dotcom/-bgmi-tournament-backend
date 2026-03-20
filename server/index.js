@@ -20,14 +20,14 @@ const __dirname = path.dirname(__filename)
 
 const app = express()
 
-// ✅ CORS setup (update Vercel URL after deploy)
+// ✅ CORS setup (update with actual Vercel frontend URL after deploy)
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://your-frontend.vercel.app"
+    "https://bgmi-tournament-frontend.vercel.app"
   ],
   credentials: true
-}))
+}));
 
 // JSON middleware
 app.use(express.json({ strict: false }))
@@ -58,6 +58,14 @@ const upload = multer({
 
 // serve uploads
 app.use("/uploads", express.static(path.join(__dirname, "uploads")))
+
+// Serve React frontend in production
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../client/dist')));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../client/dist', 'index.html'));
+  });
+}
 
 // make upload available to routes
 app.use((req, res, next) => {
@@ -146,3 +154,4 @@ mongoose.connect(MONGO_URI)
     console.error("MongoDB Connection Error:", err.message)
     process.exit(1)
   })
+
